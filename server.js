@@ -1,11 +1,15 @@
+
 import express from "express";
 import cors from "cors";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import { z } from "zod";
 
 const app = express();
+
 app.use(cors());
 app.use(express.json());
 
-// Simple book data
 const books = [
   { id: 1, title: "The Pragmatic Programmer", author: "Andrew Hunt", price: 42 },
   { id: 2, title: "Clean Code", author: "Robert C. Martin", price: 38 },
@@ -14,89 +18,121 @@ const books = [
   { id: 5, title: "Atomic Habits", author: "James Clear", price: 28 }
 ];
 
-// MCP endpoint
-app.post("/mcp", (req, res) => {
-  const { method, params } = req.body || {};
+function createMcpServer() {
+  const server = new McpServer({
+    name: "tanjim-ai-bookshop",
+    version: "1.0.0"
+  });
 
-  if (method === "tools/list") {
-    return res.json({
-      tools: [
+  server.registerTool(
+    "list_books",
+    {
+      description: "List all available books in the bookshop.",
+      inputSchema: {}
+    },
+    async () => ({
+      content: [
         {
-          name: "search_books",
-          description: "Search books by title or author",
-          inputSchema: {
-            type: "object",
-            properties: {
-              query: { type: "string", description: "Search term" }
-            },
-            required: ["query"]
-          }
-        },
-        {
-          name: "get_book",
-          description: "Get details of a book by ID",
-          inputSchema: {
-            type: "object",
-            properties: {
-              id: { type: "number", description: "Book ID" }
-            },
-            required: ["id"]
-          }
-        },
-        {
-          name: "list_books",
-          description: "List all available books",
-          inputSchema: {
-            type: "object",
-            properties: {}
-          }
+          type: "text",
+          text: JSON.stringify(books, null, 2)
         }
       ]
-    });
-  }
+    })
+  );
 
-  if (method === "tools/call") {
-    const name = params?.name;
-    const args = params?.arguments || {};
+  server.registerTool(
+    "search_books",
+    {
+      description: "Search books by title or author.",
+      inputSchema: {
+        query: z.string().describe("Book title or author to search for")
+      }
+    },
+    async ({ query }) => {
+      const q = query.toLowerCase();
 
-    if (name === "search_books") {
-      const q = (args.query || "").toLowerCase();
       const results = books.filter(
-        (b) =>
-          b.title.toLowerCase().includes(q) ||
-          b.author.toLowerCase().includes(q)
+        book =>
+          book.title.toLowerCase().includes(q) ||
+          book.author.toLowerCase().includes(q)
       );
-      return res.json({
-        content: [{ type: "text", text: JSON.stringify(results, null, 2) }]
-      });
-    }
 
-    if (name === "get_book") {
-      const book = books.find((b) => b.id === Number(args.id));
-      return res.json({
+      return {
         content: [
           {
             type: "text",
-            text: book ? JSON.stringify(book, null, 2) : "Book not found"
+            text: JSON.stringify(results, null, 2)
           }
         ]
-      });
+      };
     }
+  );
 
-    if (name === "list_books") {
-      return res.json({
-        content: [{ type: "text", text: JSON.stringify(books, null, 2) }]
+  server.registerTool(
+    "get_book",
+    {
+      description: "Get book details using its ID.",
+      inputSchema: {
+        id: z.number().describe("The book ID")
+      }
+    },
+    async ({ id }) => {
+      const book = books.find(item => item.id === id);
+
+      return {
+        content: [
+          {
+            type: "text",
+            text: book
+              ? JSON.stringify(book, null, 2)
+              : "Book not found"
+          }
+        ]
+      };
+    }
+  );
+
+  return server;
+}
+
+app.post("/mcp", async (req, res) => {
+  const server = createMcpServer();
+
+  const transport = new StreamableHTTPServerTransport({
+    sessionIdGenerator: undefined
+  });
+
+  res.on("close", () => {
+    transport.close();
+    server.close();
+  });
+
+  try {
+    await server.connect(transport);
+    await transport.handleRequest(req, res, req.body);
+  } catch (error) {
+    console.error("MCP error:", error);
+
+    if (!res.headersSent) {
+      res.status(500).json({
+        error: "MCP request failed"
       });
     }
   }
-
-  res.status(400).json({ error: "Unknown method" });
 });
 
-// Serve frontend
+app.get("/mcp", (req, res) => {
+  res.status(405).json({ error: "Method not allowed" });
+});
+
+app.delete("/mcp", (req, res) => {
+  res.status(405).json({ error: "Method not allowed" });
+});
+
 app.use(express.static("."));
 
 const PORT = process.env.PORT || 3000;
+
 app.listen(PORT, () => {
-  console.log(`Demo running at http://localhost:${PORT}`);
+  console.log(`AI Bookshop running at http://localhost:${PORT}`);
 });

@@ -1,138 +1,204 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Connect Demo – Bookshop</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tanjim's AI Bookshop</title>
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0f0f0f;
-      color: #e5e5e5;
+      font-family: Arial, sans-serif;
+      background: #10131c;
+      color: #fff;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
     }
+
     header {
-      padding: 1.5rem 2rem;
-      border-bottom: 1px solid #222;
+      padding: 25px;
+      background: #191f30;
+      border-bottom: 1px solid #30384c;
     }
-    header h1 { font-size: 1.4rem; font-weight: 600; }
-    header p { color: #888; font-size: 0.9rem; margin-top: 4px; }
+
+    header h1 {
+      color: #ffad42;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #aaa;
+    }
+
     main {
-      flex: 1;
       display: grid;
       grid-template-columns: 1fr 400px;
       max-width: 1200px;
-      margin: 0 auto;
-      width: 100%;
+      margin: auto;
+      min-height: 75vh;
     }
-    .content { padding: 2.5rem; }
-    .content h2 { font-size: 1.8rem; margin-bottom: 0.75rem; }
-    .content p { color: #aaa; line-height: 1.6; margin-bottom: 1.5rem; }
-    .books { display: grid; gap: 1rem; }
+
+    .content {
+      padding: 35px;
+    }
+
+    .content h2 {
+      margin-bottom: 15px;
+    }
+
+    .content p {
+      color: #aaa;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .books {
+      display: grid;
+      gap: 15px;
+    }
+
     .book {
-      background: #1a1a1a;
-      border: 1px solid #2a2a2a;
+      background: #1c2333;
+      padding: 20px;
       border-radius: 10px;
-      padding: 1.1rem 1.3rem;
+      border: 1px solid #30384c;
     }
-    .book h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
-    .book .author { color: #888; font-size: 0.9rem; }
-    .book .price { margin-top: 0.5rem; color: #4ade80; font-weight: 600; }
+
+    .book h3 {
+      margin-bottom: 7px;
+    }
+
+    .author {
+      color: #aaa;
+    }
+
+    .price {
+      color: #4ade80;
+      margin-top: 10px;
+    }
+
     .chat-panel {
-      border-left: 1px solid #222;
-      background: #111;
+      background: #171c29;
+      border-left: 1px solid #30384c;
       display: flex;
       flex-direction: column;
+      min-height: 600px;
     }
+
     .chat-header {
-      padding: 1rem 1.25rem;
-      border-bottom: 1px solid #222;
-      font-weight: 600;
+      padding: 20px;
+      font-weight: bold;
+      border-bottom: 1px solid #30384c;
     }
+
     aiconnect-chat {
-      flex: 1;
       display: block;
-      height: 100%;
+      flex: 1;
+      min-height: 550px;
     }
+
     footer {
+      padding: 20px;
       text-align: center;
-      padding: 1rem;
-      color: #555;
-      font-size: 0.85rem;
-      border-top: 1px solid #222;
+      color: #888;
     }
-    footer a { color: #888; }
+
     @media (max-width: 800px) {
-      main { grid-template-columns: 1fr; }
-      .chat-panel { border-left: none; border-top: 1px solid #222; min-height: 480px; }
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      .chat-panel {
+        border-left: none;
+        border-top: 1px solid #30384c;
+      }
     }
   </style>
 
-  <!-- AI Connect -->
+  <!-- TensorPass AI Connect -->
   <script
     src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"
     data-site-key="tpk_gpyzP1huG3vlJ6l9--qsc-x9"
     defer
   ></script>
 </head>
+
 <body>
+
   <header>
-    <h1>Bookshop Demo</h1>
-    <p>Powered by AI Connect + TensorPass</p>
+    <h1>Tanjim's AI Bookshop</h1>
+    <p>Your personal AI-powered book discovery assistant</p>
   </header>
 
   <main>
-    <div class="content">
-      <h2>Welcome to the AI Bookshop</h2>
+
+    <section class="content">
+      <h2>Explore Our Books</h2>
+
       <p>
-        This is a demo of <strong>AI Connect</strong>.  
-        Ask the chat on the right about any book.  
-        The AI can search and list books using the site’s own tools.
+        Discover programming, technology, system design,
+        and personal development books.
+        Ask our AI assistant to find your next read.
       </p>
 
       <div class="books">
+
         <div class="book">
           <h3>The Pragmatic Programmer</h3>
           <div class="author">Andrew Hunt</div>
           <div class="price">$42</div>
         </div>
+
         <div class="book">
           <h3>Clean Code</h3>
           <div class="author">Robert C. Martin</div>
           <div class="price">$38</div>
         </div>
+
         <div class="book">
           <h3>Designing Data-Intensive Applications</h3>
           <div class="author">Martin Kleppmann</div>
           <div class="price">$55</div>
         </div>
+
         <div class="book">
           <h3>System Design Interview</h3>
           <div class="author">Alex Xu</div>
           <div class="price">$35</div>
         </div>
+
         <div class="book">
           <h3>Atomic Habits</h3>
           <div class="author">James Clear</div>
           <div class="price">$28</div>
         </div>
-      </div>
-    </div>
 
-    <div class="chat-panel">
-      <div class="chat-header">Ask about books</div>
-     <aiconnect-chat
-  variant="panel"
-  system="You are a helpful bookshop assistant for a small online bookshop. Recommend books from this list when relevant: The Pragmatic Programmer, Clean Code, Designing Data-Intensive Applications, System Design Interview, and Atomic Habits. Answer clearly and helpfully."
-></aiconnect-chat>
-    </div>
+      </div>
+    </section>
+
+    <section class="chat-panel">
+      <div class="chat-header">
+        Ask Our AI Book Assistant
+      </div>
+
+      <aiconnect-chat
+        variant="panel"
+        mcp="/mcp"
+        system="You are a helpful bookshop assistant. Help visitors discover books. Use the available book tools to list books, search titles and authors, and retrieve book details. Never invent books or prices."
+      ></aiconnect-chat>
+
+    </section>
+
   </main>
 
   <footer>
-    Built with <a href="https://github.com/tensorpass/aiconnect" target="_blank">AI Connect</a> by TensorPass
+    Powered by AI Connect and TensorPass
   </footer>
+
 </body>
 </html>

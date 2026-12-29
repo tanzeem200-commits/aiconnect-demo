@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Connect Demo – Bookshop</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f0f0f;
+      color: #e5e5e5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid #222;
+    }
+    header h1 { font-size: 1.4rem; font-weight: 600; }
+    header p { color: #888; font-size: 0.9rem; margin-top: 4px; }
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .content { padding: 2.5rem; }
+    .content h2 { font-size: 1.8rem; margin-bottom: 0.75rem; }
+    .content p { color: #aaa; line-height: 1.6; margin-bottom: 1.5rem; }
+    .books { display: grid; gap: 1rem; }
+    .book {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 10px;
+      padding: 1.1rem 1.3rem;
+    }
+    .book h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
+    .book .author { color: #888; font-size: 0.9rem; }
+    .book .price { margin-top: 0.5rem; color: #4ade80; font-weight: 600; }
+    .chat-panel {
+      border-left: 1px solid #222;
+      background: #111;
+      display: flex;
+      flex-direction: column;
+    }
+    .chat-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid #222;
+      font-weight: 600;
+    }
+    aiconnect-chat {
+      flex: 1;
+      display: block;
+      height: 100%;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      color: #555;
+      font-size: 0.85rem;
+      border-top: 1px solid #222;
+    }
+    footer a { color: #888; }
+    @media (max-width: 800px) {
+      main { grid-template-columns: 1fr; }
+      .chat-panel { border-left: none; border-top: 1px solid #222; min-height: 480px; }
+    }
+  </style>
+
+  <!-- AI Connect -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"
+    data-site-key="tpk_REPLACE_WITH_YOUR_SITE_KEY"
+    defer
+  ></script>
+</head>
+<body>
+  <header>
+    <h1>Bookshop Demo</h1>
+    <p>Powered by AI Connect + TensorPass</p>
+  </header>
+
+  <main>
+    <div class="content">
+      <h2>Welcome to the AI Bookshop</h2>
+      <p>
+        This is a demo of <strong>AI Connect</strong>.  
+        Ask the chat on the right about any book.  
+        The AI can search and list books using the site’s own tools.
+      </p>
+
+      <div class="books">
+        <div class="book">
+          <h3>The Pragmatic Programmer</h3>
+          <div class="author">Andrew Hunt</div>
+          <div class="price">$42</div>
+        </div>
+        <div class="book">
+          <h3>Clean Code</h3>
+          <div class="author">Robert C. Martin</div>
+          <div class="price">$38</div>
+        </div>
+        <div class="book">
+          <h3>Designing Data-Intensive Applications</h3>
+          <div class="author">Martin Kleppmann</div>
+          <div class="price">$55</div>
+        </div>
+        <div class="book">
+          <h3>System Design Interview</h3>
+          <div class="author">Alex Xu</div>
+          <div class="price">$35</div>
+        </div>
+        <div class="book">
+          <h3>Atomic Habits</h3>
+          <div class="author">James Clear</div>
+          <div class="price">$28</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-panel">
+      <div class="chat-header">Ask about books</div>
+      <aiconnect-chat
+        variant="panel"
+        mcp="/mcp"
+        system="You are a helpful bookshop assistant. Use the available tools to search and list books. Answer clearly and recommend books when relevant."
+      ></aiconnect-chat>
+    </div>
+  </main>
+
+  <footer>
+    Built with <a href="https://github.com/tensorpass/aiconnect" target="_blank">AI Connect</a> by TensorPass
+  </footer>
+</body>
+</html>
